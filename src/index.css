@@ -1,0 +1,86 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --paper: #FAF7F2;
+    --paper-card: #FFFFFF;
+    --ink: #1C2421;
+    --ink-muted: #52615B;
+    --sage: #1F5B4D;
+    --sage-deep: #143F35;
+    --terracotta: #C84B31;
+    --amber: #D98A1A;
+  }
+
+  html {
+    font-family:
+      "PingFang SC",
+      "HarmonyOS Sans SC",
+      "Microsoft YaHei UI",
+      "Microsoft YaHei",
+      system-ui,
+      -apple-system,
+      sans-serif;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--paper);
+    color: var(--ink);
+  }
+}
+
+/* Tactile subtle dot paper grid for hero & print areas */
+.bg-paper-grid {
+  background-image: radial-gradient(rgba(31, 91, 77, 0.08) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+/* Vision impairment simulation filter for Before/After comparison */
+.elder-vision-blur {
+  filter: blur(1.45px) contrast(0.74) sepia(0.22) brightness(0.96);
+  transition: filter 320ms ease;
+}
+
+/* Voice waveform animation */
+@keyframes voiceBar {
+  0%, 100% {
+    transform: scaleY(0.32);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+.animate-voice-bar {
+  animation: voiceBar 0.85s ease-in-out infinite;
+  transform-origin: center;
+}
+
+/* Dedicated A4 Print CSS */
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 8mm;
+  }
+
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .print-only-card {
+    box-shadow: none !important;
+    border: 2px solid #1C2421 !important;
+    margin: 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    break-inside: avoid;
+  }
+}
