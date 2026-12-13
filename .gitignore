@@ -3,5 +3,6 @@ dist
 dist-standalone
 .npm-cache
 *.tsbuildinfo
+*.mp4
 *.local
 .DS_Store
