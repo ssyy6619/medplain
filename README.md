@@ -1,7 +1,16 @@
 # 药明白 MedPlain — 银发居家用药安全体检、可视化吃药表与语音关怀助手
 
 > **TRAE AI 全国大学生创造力大赛 · 社会公益赛道作品**  
-> 把密密麻麻的 6 号字说明书，变成有温度的居家用药明白卡。
+> 把密密麻麻的 6 号字说明书，变成有温度的居家用药明白卡。  
+> **在线公网体验**：https://ssyy6619.github.io/medplain/
+
+## 界面预览
+
+| 子女配药安全体检台（高危拆雷） | 长辈大字语音端（语音字幕 + 防重复吃药） |
+| :---: | :---: |
+| ![子女配药安全体检台](docs/app_screenshots/01_caregiver_workbench.png) | ![长辈大字语音端](docs/app_screenshots/02_elder_voice_mode.png) |
+| **A4 冰箱贴明白卡工作室** | **70 岁老花/白内障视觉模拟对比** |
+| ![A4 冰箱贴明白卡](docs/app_screenshots/03_a4_fridge_card.png) | ![适老改造对比](docs/app_screenshots/04_vision_impact_comparison.png) |
 
 ## 项目背景与解决的痛点
 
