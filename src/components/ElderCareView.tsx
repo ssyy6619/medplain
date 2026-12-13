@@ -35,7 +35,9 @@ interface ElderCareViewProps {
   onToggleHighContrast: () => void
   onCheckInSlot: (slotId: TimeSlotId) => void
   onUndoCheckInSlot: (slotId: TimeSlotId) => void
+  onResetTodayCheckIn: () => void
   onBackToCaregiver: () => void
+  lastActionToast: string | null
 }
 
 export function ElderCareView({
@@ -47,7 +49,9 @@ export function ElderCareView({
   onToggleHighContrast,
   onCheckInSlot,
   onUndoCheckInSlot,
+  onResetTodayCheckIn,
   onBackToCaregiver,
+  lastActionToast,
 }: ElderCareViewProps) {
   const firstActiveSlot =
     schedules.find((s) => s.items.length > 0)?.slotId ?? 'morning'
@@ -115,7 +119,23 @@ export function ElderCareView({
       }`}
     >
       <div className="mx-auto max-w-4xl px-4 py-6 sm:px-6 space-y-6">
-        {/* Top Elder Controls: High Contrast & Speech Rate */}
+        {/* Accessible Toast Banner */}
+        {lastActionToast && (
+          <div
+            role="status"
+            aria-live="polite"
+            className={`flex items-center gap-2.5 rounded-2xl px-5 py-3.5 text-base font-extrabold shadow-md ${
+              highContrast
+                ? 'bg-[#FFD93D] text-[#111312]'
+                : 'bg-[#146B47] text-white'
+            }`}
+          >
+            <CheckCircle2 className="h-5 w-5 shrink-0" />
+            <span>{lastActionToast}</span>
+          </div>
+        )}
+
+        {/* Top Elder Controls: High Contrast, Speech Rate & Reset Demo */}
         <div
           className={`flex flex-wrap items-center justify-between gap-3 rounded-3xl p-4 border-2 ${
             highContrast
@@ -127,7 +147,7 @@ export function ElderCareView({
             <button
               type="button"
               onClick={onToggleHighContrast}
-              className={`inline-flex items-center gap-2 rounded-2xl px-4 py-2.5 text-base font-black transition-all cursor-pointer ${
+              className={`min-h-[44px] inline-flex items-center gap-2 rounded-2xl px-4 py-2.5 text-base font-black transition-all cursor-pointer ${
                 highContrast
                   ? 'bg-[#FFD93D] text-[#111312]'
                   : 'bg-[#1C2421] text-[#FFF9D6] hover:bg-[#2F3D38]'
@@ -140,9 +160,9 @@ export function ElderCareView({
             <button
               type="button"
               onClick={() => setSpeechRate((r) => (r < 0.85 ? 0.96 : 0.78))}
-              className={`inline-flex items-center gap-1.5 rounded-2xl px-4 py-2.5 text-base font-extrabold border-2 cursor-pointer ${
+              className={`min-h-[44px] inline-flex items-center gap-1.5 rounded-2xl px-4 py-2.5 text-base font-extrabold border-2 cursor-pointer ${
                 highContrast
-                  ? 'border-[#FFD93D]/60 text-[#FFD93D] bg-black'
+                  ? 'border-[#FFD93D]/80 text-[#FFD93D] bg-black'
                   : 'border-[#D5CCB9] bg-[#F7F2E7] text-[#1C2421]'
               }`}
             >
@@ -150,10 +170,32 @@ export function ElderCareView({
             </button>
           </div>
 
-          <div className="flex items-center gap-2 text-base font-extrabold">
+          <div className="flex flex-wrap items-center gap-2.5 text-base font-extrabold">
             <span className={highContrast ? 'text-[#FFD93D]' : 'text-[#1F5B4D]'}>
               今日进度：{completedCount} / {slotsWithMeds.length || 1} 顿已吃
             </span>
+            <button
+              type="button"
+              disabled={completedCount === 0}
+              aria-disabled={completedCount === 0}
+              onClick={() => {
+                handleStopSpeak()
+                setDoubleDoseGuardSlot(null)
+                onResetTodayCheckIn()
+              }}
+              className={`min-h-[44px] inline-flex items-center gap-1.5 rounded-2xl px-3.5 py-2 text-sm font-black border-2 transition-all ${
+                completedCount > 0
+                  ? highContrast
+                    ? 'bg-[#FFD93D] border-[#FFD93D] text-[#111312] hover:bg-[#F5CC22] cursor-pointer'
+                    : 'bg-[#EEF6F3] border-[#1F5B4D] text-[#1F5B4D] hover:bg-[#1F5B4D] hover:text-white cursor-pointer'
+                  : highContrast
+                    ? 'bg-[#171B19] border-[#424B47] text-[#7A847F] cursor-not-allowed'
+                    : 'bg-[#F5F1E9] border-[#DFD8CA] text-[#8E9B95] cursor-not-allowed'
+              }`}
+            >
+              <RotateCcw className="h-4 w-4" />
+              重置今日打勾
+            </button>
           </div>
         </div>
 
@@ -223,7 +265,7 @@ export function ElderCareView({
                   }`}
                 >
                   {done && (
-                    <span className="absolute -top-2 -right-1 flex h-6 w-6 items-center justify-center rounded-full bg-[#249A6A] text-white shadow-sm">
+                    <span className="absolute -top-2 -right-1 flex h-6 w-6 items-center justify-center rounded-full bg-[#146B47] text-white shadow-sm">
                       <CheckCircle2 className="h-4 w-4" />
                     </span>
                   )}
@@ -285,7 +327,7 @@ export function ElderCareView({
                   {currentSlot.label} · {currentSlot.timeText}
                 </span>
                 {currentCheckedTime && (
-                  <span className="inline-flex items-center gap-1 rounded-xl bg-[#249A6A] px-3 py-1 text-base font-black text-white">
+                  <span className="inline-flex items-center gap-1 rounded-xl bg-[#146B47] px-3 py-1 text-base font-black text-white">
                     <CheckCircle2 className="h-5 w-5" />
                     今日 {currentCheckedTime} 已吃过
                   </span>
@@ -324,7 +366,7 @@ export function ElderCareView({
                 className={`inline-flex items-center justify-center gap-3 rounded-2xl px-6 py-4 text-xl font-black shadow-lg active:scale-[0.98] transition-all cursor-pointer shrink-0 ${
                   highContrast
                     ? 'bg-[#FFD93D] text-[#111312] hover:bg-[#F5CC22]'
-                    : 'bg-[#D98A1A] text-white hover:bg-[#BE7711]'
+                    : 'bg-[#A65C00] text-white hover:bg-[#8A4A00]'
                 }`}
               >
                 <Volume2 className="h-7 w-7" />
@@ -483,7 +525,7 @@ export function ElderCareView({
                       className={`inline-flex items-center justify-center gap-2 rounded-2xl px-5 py-3.5 text-lg font-black border-2 shrink-0 cursor-pointer ${
                         highContrast
                           ? 'bg-[#222825] border-[#FFD93D] text-[#FFD93D] hover:bg-[#FFD93D] hover:text-[#111312]'
-                          : 'bg-white border-[#D98A1A] text-[#B36B08] hover:bg-[#FEF6E8]'
+                          : 'bg-white border-[#7A4500] text-[#7A4500] hover:bg-[#FEF6E8]'
                       }`}
                     >
                       <Volume2 className="h-6 w-6" />
@@ -514,7 +556,7 @@ export function ElderCareView({
                 onClick={handleCheckInClick}
                 className={`w-full flex items-center justify-center gap-3 rounded-3xl py-5 px-6 text-2xl sm:text-3xl font-black shadow-lg active:scale-[0.99] transition-all cursor-pointer ${
                   currentCheckedTime
-                    ? 'bg-[#249A6A] text-white hover:bg-[#1E845A]'
+                    ? 'bg-[#146B47] text-white hover:bg-[#0F5236]'
                     : highContrast
                       ? 'bg-[#FFD93D] text-[#111312] hover:bg-[#F5CC22]'
                       : 'bg-[#1F5B4D] text-white hover:bg-[#15453A]'

@@ -14,33 +14,22 @@
 
 ---
 
-## 二、TRAE IDE 实操与 Session ID 留痕指南（30 分钟拿满合规分）
+## 二、已完成留痕的 TRAE 真实开发记录（3 个 Session ID + 3 张高清截图已就绪）
 
-请安装免费版 **TRAE（https://www.trae.com.cn/）**，登录你已做学生认证的账号，用 TRAE 打开文件夹 `D:\trae_app\medplain`，依次在 TRAE 中实际跑完下面 **4 个真实开发/迭代任务**（每完成 1 个任务：截 1 张包含 TRAE 界面+代码/终端的清晰截图，并双击对话复制保存对应的 **Session ID**）：
+已在 TRAE 网页端（`TraeWork CN`）完成了 3 轮真实迭代开发与验证，全部截图已保存在 `D:\trae_app\medplain\docs\trae_screenshots\`：
 
-- **Session 1（架构核验与药库扩充）**  
-  在 TRAE 对话框发送：  
-  > 请帮我梳理 `D:\trae_app\medplain` 的安全体检引擎 `src/engine/safetyEngine.ts` 和药库 `src/data/drugs.ts`，并在药库中补充 3 种中国老人常用的居家常备药（例如：硝苯地平缓释片、复方甘草片、蒙脱石散，其中蒙脱石散需与其他药间隔 2 小时），同时补充对应单测并运行 `npm test` 验证通过。  
-  📸 **截图 1**：TRAE 对话 + 代码修改 diff + `npm test` 全绿终端输出。  
-  🔑 **复制并记录 Session ID #1**。
-
-- **Session 2（长辈端细节打磨与无障碍检查）**  
-  新开一个 TRAE 对话发送：  
-  > 请审查 `src/components/ElderCareView.tsx` 的适老化交互体验，新增一个“重置今日打勾演示”按钮方便评委反复测试防重复吃药拦截弹窗，并检查按钮触控热区和对比度是否符合无障碍规范，运行 `npm run build` 验证无报错。  
-  📸 **截图 2**：TRAE 修改长辈端代码 + 本地预览效果界面。  
-  🔑 **复制并记录 Session ID #2**。
-
-- **Session 3（离线单文件打包与 README 完善）**  
-  新开一个 TRAE 对话发送：  
-  > 请运行 `npm run build` 和 `npm run build:standalone` 验证标准静态包与单文件离线包均可正常生成，并检查 `src/utils/cardExporter.ts` 在中文长药名下的 A4 冰箱贴排版防溢出处理。  
-  📸 **截图 3**：TRAE 终端构建成功截图 + 浏览器运行界面。  
-  🔑 **复制并记录 Session ID #3**。
-
-- **Session 4（插件市场一键部署上线 — 最加分！）**  
-  1. 在 TRAE 插件市场搜索并调用官方推荐的 **「一键部署」** 工具，将 `D:\trae_app\medplain` 构建后的站点部署为**随时可公开访问的在线链接**（务必用无痕浏览器测试不用登录也能打开！）。  
-  2. 同时可将仓库推送到你的 GitHub（`https://github.com/ssyy6619/medplain`）并开启 GitHub Pages 作为第二备份链接。  
-  📸 **截图 4**：TRAE 一键部署成功页面截图。  
-  🔑 **（可选）记录 Session ID #4**。
+1. **Session 1（扩充 3 种家庭常备药 + 间隔规则 + Vitest 单测）**
+   - 对话链接：`https://www.trae.cn/agent/session/6b1e25cccdc259f32b853de5`
+   - **完整 Session ID #1**：`CN.3798150107107099:202612131257502DBE68D4BE9A8837DAC3_6b1e25cccdc259f32b853de5.6b1e25ce1e7d6ee5032e5986.6b1e25cdcdc259f32b853de7:TraeWork CN.1.0.0.767.6d5f8eec-2346-4b12-a8ab-579b3c519097.no_ppe.T(2026/12/12 20:57:50)`
+   - **证明截图 #1**：`docs/trae_screenshots/session_1_drugs_and_tests.png`
+2. **Session 2（长辈大字端「重置今日打勾」+ WCAG AAA 无障碍对比度精确升级）**
+   - 对话链接：`https://www.trae.cn/agent/session/6b1e27ef1e732697f5cdd662`
+   - **完整 Session ID #2**：`CN.3798150107107099:20261213130656D2023E973FD076E49E39_6b1e27ef1e732697f5cdd662.6b1e27f01881e4bd973d19f0.6b1e27ef1e732697f5cdd663:TraeWork CN.1.0.0.767.16c820c2-930d-486e-b630-ddc1cc12d808.no_ppe.T(2026/12/12 21:06:57)`
+   - **证明截图 #2**：`docs/trae_screenshots/session_2_elder_a11y.png`
+3. **Session 3（A4 冰箱贴 Canvas `measureText` 像素级防溢出加固 + 双模式构建验收）**
+   - 对话链接：`https://www.trae.cn/agent/session/6b1e2a4d8f9e09bc444cc33e`
+   - **完整 Session ID #3**：`CN.3798150107107099:20261213131702C94BE91C40232BF58347_6b1e2a4d8f9e09bc444cc33e.6b1e2a4edf1e9f25794c35f1.6b1e2a4d8f9e09bc444cc33f:TraeWork CN.1.0.0.767.16c820c2-930d-486e-b630-ddc1cc12d808.no_ppe.T(2026/12/12 21:17:03)`
+   - **证明截图 #3**：`docs/trae_screenshots/session_3_canvas_build.png`
 
 ---
 
@@ -84,29 +73,28 @@
 [在此插入 3–4 张应用高清截图：子女配药体检台、长辈大字语音端、A4 冰箱贴明白卡、老花模拟对比页]
 
 ### 3. 体验地址
-- **在线公网体验地址（推荐，评委打开即玩）**：`[填写你的 TRAE 一键部署公开链接]`
-- **备用演示链接（GitHub Pages）**：`https://ssyy6619.github.io/medplain/`（如有开启）
+- **在线公网体验地址（随时可公开访问，评委打开即玩）**：`https://ssyy6619.github.io/medplain/`
 - **开源代码仓库**：`https://github.com/ssyy6619/medplain`
-- **离线兜底交互包**：已随帖上传 `medplain-standalone.zip`（解压后双击 `index.html` 无需网络即可完整体验）
-- **评委快速上手路径**：打开页面默认已载入「独居王奶奶：慢病 + 误吃感冒药 4 项高危场景」，直接依次点击左侧「一键采纳建议」即可体验从 12 分高危拆雷到 100 分安全，再点右上角「切长辈语音端」听语音与测试防重复吃药拦截。
+- **离线兜底交互包（官方三选一选项 2）**：已随帖上传 `medplain-standalone.zip`（解压后双击 `index.html` 无需网络与安装即可完整交互体验）
+- **评委快速上手路径**：打开页面默认已载入「独居王奶奶：慢病 + 误吃感冒药 4 项高危场景」，直接依次点击左侧「一键采纳建议」即可体验从 12 分高危拆雷到 100 分安全，再点右上角「切长辈语音端」听语音、测试「防重复吃药拦截弹窗」及顶部「重置今日打勾」按钮。
 
 ### 4. 产品演示视频
 - **演示视频公开链接（Bilibili / 抖音）**：`[填写你的 1–2 分钟公开视频链接]`
 
 ### 5. TRAE 实践过程与开发心得
-- **开发工具**：全程使用 **TRAE IDE** 完成架构设计、临床安全规则库编写、适老化双端界面打磨、Vitest 单元测试验证及一键部署。
-- **关键开发步骤截图（≥ 3 张）**：
-  - [截图 1：在 TRAE 中完善安全体检引擎与药库并运行 Vitest 单元测试通过]
-  - [截图 2：在 TRAE 中优化长辈大字语音端与防重复服药弹窗交互]
-  - [截图 3：在 TRAE 中完成标准版与单文件离线版构建 / 插件市场一键部署]
-- **关键任务对话 Session ID（≥ 3 个，用于核验）**：
-  1. `Session ID 1：[在此粘贴你在 TRAE 中双击复制的真实 Session ID #1]`（安全规则引擎与药库迭代）
-  2. `Session ID 2：[在此粘贴你在 TRAE 中双击复制的真实 Session ID #2]`（长辈端无障碍交互与防误操作优化）
-  3. `Session ID 3：[在此粘贴你在 TRAE 中双击复制的真实 Session ID #3]`（构建验证与 A4 导出优化）
+- **开发工具**：使用 **TRAE（TraeWork CN）** 完成临床安全药库扩充、相互作用与吸附间隔规则设计、长辈端 WCAG AAA 无障碍对比度审计与优化、A4 Canvas 像素级防溢出改造及 Vitest 自动化测试验证。
+- **关键开发步骤截图（3 张，位于 `docs/trae_screenshots/`，发帖时直接上传）**：
+  - [上传 `docs/trae_screenshots/session_1_drugs_and_tests.png`：TRAE 扩充 3 种家庭常备药、蒙脱石散全药类 2 小时吸附间隔规则与 Vitest 5/5 单测通过]
+  - [上传 `docs/trae_screenshots/session_2_elder_a11y.png`：TRAE 新增「重置今日打勾」演示按钮并完成 WCAG AAA 对比度精确升级与构建验证]
+  - [上传 `docs/trae_screenshots/session_3_canvas_build.png`：TRAE 实现基于 `ctx.measureText` 的 A4 Canvas 像素级防溢出截断并完成双模式打包验收]
+- **关键任务对话 Session ID（3 个真实核验 ID）**：
+  1. `CN.3798150107107099:202612131257502DBE68D4BE9A8837DAC3_6b1e25cccdc259f32b853de5.6b1e25ce1e7d6ee5032e5986.6b1e25cdcdc259f32b853de7:TraeWork CN.1.0.0.767.6d5f8eec-2346-4b12-a8ab-579b3c519097.no_ppe.T(2026/12/12 20:57:50)`（扩充常备药库、蒙脱石散间隔规则与单测验证）
+  2. `CN.3798150107107099:20261213130656D2023E973FD076E49E39_6b1e27ef1e732697f5cdd662.6b1e27f01881e4bd973d19f0.6b1e27ef1e732697f5cdd663:TraeWork CN.1.0.0.767.16c820c2-930d-486e-b630-ddc1cc12d808.no_ppe.T(2026/12/12 21:06:57)`（长辈端无障碍 WCAG AAA 对比度审计与重置演示按钮）
+  3. `CN.3798150107107099:20261213131702C94BE91C40232BF58347_6b1e2a4d8f9e09bc444cc33e.6b1e2a4edf1e9f25794c35f1.6b1e2a4d8f9e09bc444cc33f:TraeWork CN.1.0.0.767.16c820c2-930d-486e-b630-ddc1cc12d808.no_ppe.T(2026/12/12 21:17:03)`（A4 冰箱贴 Canvas 防溢出截断加固与双模式构建验收）
 - **踩坑与解决心得**：
-  1. **微信医嘱正则解析踩坑**：最初解析「碳酸钙D3片 晚饭后1片」时，正则误把药名里的 `D3` 识别成了「每次 3 片」。在 TRAE 辅助排查并新增单元测试后，改为先剥离匹配到的药名与别名再提取剂量，并固化了回归测试用例。
-  2. **跨环境中文语音播报兜底**：发现部分无系统 TTS 语音包的浏览器会在调用 `speechSynthesis` 后毫秒级静默触发 `onend`。通过检测瞬时结束并无缝降级为「大字字幕 + 声波动画朗读模式」，保证了任意设备上长辈都能看得清。
-  3. **A4 冰箱贴导出防跨域污染**：放弃依赖外部截屏库的脆弱方案，改用纯 HTML5 Canvas 高分辨率直绘药片图标、红线与 7 天打勾格，导出零失败且打印清晰锐利。
+  1. **微信医嘱正则解析踩坑**：最初解析「碳酸钙D3片 晚饭后1片」时，正则误把药名里的 `D3` 识别成了「每次 3 片」。改为先剥离匹配到的药名与别名再提取剂量，并固化了回归单元测试。
+  2. **暖色适老按钮对比度隐性不达标**：在 TRAE 第 2 轮无障碍审计中，精确测算出长辈端暖色模式下部分橙色/绿色按钮白字对比度仅 `2.76:1`–`3.56:1`，立即通过深绿 `#146B47` 与深琥珀 `#A65C00 / #7A4500` 升级，让暖色与黑底黄字双模式都达到高可读标准。
+  3. **A4 冰箱贴中文宽字符防溢出**：在 TRAE 第 3 轮优化中，将原先按字符数 `slice(0, 18)` 的粗略截断升级为基于 `ctx.measureText` 的按像素宽度精准截断 `truncateTextByWidth`，避免「左甲状腺素钠片（优甲乐）」等长药名在 1240×1754 高清 A4 图上压住相邻列。
 
 *(注：本应用仅用于居家用药整理、视觉识别与公开说明书禁忌初筛，不替代执业医师/药师面诊，任何处方调整请遵医嘱。)*
 

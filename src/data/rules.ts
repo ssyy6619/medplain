@@ -160,6 +160,33 @@ export const INTERACTION_RULES: InteractionRule[] = [
       '长辈有高血压时，如短期吃连花清瘟建议每天早晚多测一次血压，如血压明显升高请及时停用并咨询医生。',
     referenceNote: '依据：连花清瘟胶囊说明书【注意事项】',
   },
+  {
+    id: 'licorice-thiazide-hypokalemia',
+    severity: 'medium',
+    classA: ['Thiazide'],
+    classB: ['LicoriceCough'],
+    title: '低血钾叠加风险：氢氯噻嗪 + 复方甘草片',
+    summary: '甘草浸膏具有类盐皮质激素排钾作用，与排钾利尿剂合用会明显加重低血钾与乏力心悸风险。',
+    plainExplanation:
+      '氢氯噻嗪本身就会排钾，再叠加复方甘草片更容易引起血钾偏低（浑身没劲、心跳不齐），请勿长期联用，咳嗽超过 3 天应及时就医调整止咳药。',
+    referenceNote: '依据：复方甘草片及噻嗪类利尿剂说明书【药物相互作用】',
+    fixHint: {
+      preferAction: 'remove-b',
+      label: '移除复方甘草片（避免加重低血钾）',
+      description: '移出复方甘草片，建议遵医嘱选用不含甘草浸膏的温和止咳药',
+    },
+  },
+  {
+    id: 'licorice-hypertension-caution',
+    severity: 'info',
+    classA: ['CCB', 'ARB', 'BetaBlocker', 'Thiazide'],
+    classB: ['LicoriceCough'],
+    title: '高血压老人慎用复方甘草片（勿长期连服）',
+    summary: '复方甘草片含甘草浸膏，长期或大剂量服用可引起水钠潴留、血压升高，并含阿片粉有成瘾风险。',
+    plainExplanation:
+      '长辈有高血压时，复方甘草片只能短期救急止咳（一般不超过 3–5 天），期间多测血压，切勿当作日常润喉糖长期吃。',
+    referenceNote: '依据：复方甘草片药品说明书【注意事项】',
+  },
 ]
 
 export const DUPLICATE_CLASS_RULES: Record<

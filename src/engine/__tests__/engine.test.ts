@@ -103,4 +103,48 @@ describe('MedPlain clinical safety & scheduling engine', () => {
     expect(customHalf.matched[0].dose).toBe(0.5)
     expect(customHalf.matched[1].drugId).toBe('huoxiang-alcohol')
   })
+
+  it('triggers a timing-gap alert when montmorillonite and amlodipine share breakfast slot', () => {
+    const profile = {
+      name: '测试老人',
+      age: 72,
+      conditions: ['高血压', '急性腹泻'],
+      emergencyContactName: '家属',
+      emergencyContactPhone: '138-0000-0000',
+      slotTimes: {
+        dawn: '06:30',
+        morning: '07:30',
+        noon: '12:00',
+        evening: '18:00',
+        bedtime: '21:30',
+      },
+    }
+    const amlodipine = {
+      uid: 't-amlo',
+      drugId: 'amlodipine',
+      dose: 1,
+      slots: ['morning' as const],
+      mealTiming: 'after-meal' as const,
+    }
+    const montmorillonite = {
+      uid: 't-mont',
+      drugId: 'montmorillonite',
+      dose: 1,
+      slots: ['morning' as const],
+      mealTiming: 'before-meal' as const,
+    }
+
+    const report = runSafetyAudit([amlodipine, montmorillonite], profile)
+    const gapAlert = report.alerts.find((a) => a.type === 'timing-gap')
+    expect(gapAlert).toBeDefined()
+    expect(gapAlert!.involvedNames).toEqual(
+      expect.arrayContaining(['蒙脱石散', '苯磺酸氨氯地平片']),
+    )
+
+    const reportStaggered = runSafetyAudit(
+      [amlodipine, { ...montmorillonite, slots: ['noon' as const] }],
+      profile,
+    )
+    expect(reportStaggered.alerts.some((a) => a.type === 'timing-gap')).toBe(false)
+  })
 })

@@ -191,7 +191,7 @@ export function AddDrugModal({
               添加长辈药品 / 导入医嘱
             </h2>
             <p className="text-xs text-[#5E6E67]">
-              内置 35 种中国家庭高频慢病与常备药，支持商品名搜索与微信医嘱一键解析
+              内置 {DRUG_DATABASE.length} 种中国家庭高频慢病与常备药，支持商品名搜索与微信医嘱一键解析
             </p>
           </div>
           <button

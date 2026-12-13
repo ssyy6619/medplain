@@ -218,6 +218,11 @@ export default function App() {
     })
   }
 
+  const handleResetTodayCheckIn = () => {
+    setCheckIn({ date: getTodayStr(), completedSlots: {} })
+    showToast('已清空今日打勾，可再次演示「防重复吃药」提醒。')
+  }
+
   const handleAddFeedback = (entry: Omit<FeedbackEntry, 'id' | 'date'>) => {
     const newEntry: FeedbackEntry = {
       ...entry,
@@ -267,7 +272,9 @@ export default function App() {
             onToggleHighContrast={() => setHighContrastElder((v) => !v)}
             onCheckInSlot={handleCheckInSlot}
             onUndoCheckInSlot={handleUndoCheckInSlot}
+            onResetTodayCheckIn={handleResetTodayCheckIn}
             onBackToCaregiver={() => setActiveView('caregiver')}
+            lastActionToast={lastActionToast}
           />
         )}
 

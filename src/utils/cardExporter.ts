@@ -109,24 +109,27 @@ function drawPillOnCanvas(
   ctx.restore()
 }
 
-function wrapTextLines(
+export function truncateTextByWidth(
   ctx: CanvasRenderingContext2D,
   text: string,
   maxWidth: number,
-): string[] {
-  const lines: string[] = []
-  let current = ''
-  for (const ch of text) {
-    const next = current + ch
-    if (ctx.measureText(next).width > maxWidth && current.length > 0) {
-      lines.push(current)
-      current = ch
-    } else {
-      current = next
+): string {
+  if (maxWidth <= 0) return ''
+  if (ctx.measureText(text).width <= maxWidth) return text
+
+  const ellipsis = '…'
+  const ellipsisW = ctx.measureText(ellipsis).width
+  if (ellipsisW >= maxWidth) return ellipsis
+
+  let acc = ''
+  for (const ch of Array.from(text)) {
+    const next = acc + ch
+    if (ctx.measureText(next).width + ellipsisW > maxWidth) {
+      break
     }
+    acc = next
   }
-  if (current) lines.push(current)
-  return lines
+  return acc + ellipsis
 }
 
 export function exportFridgeCardPng(
@@ -168,7 +171,11 @@ export function exportFridgeCardPng(
 
   ctx.fillStyle = '#FFFFFF'
   ctx.font = `800 46px ${fontBase}`
-  ctx.fillText(`${profile.name} 的每日吃药时间表`, 88, 162)
+  ctx.fillText(
+    truncateTextByWidth(ctx, `${profile.name} 的每日吃药时间表`, 691),
+    88,
+    162,
+  )
 
   // Right side emergency contact box inside banner
   ctx.fillStyle = 'rgba(255,255,255,0.14)'
@@ -179,9 +186,17 @@ export function exportFridgeCardPng(
   ctx.fillText('紧急联系家人（拿不准先打电话）', W - 422, 114)
   ctx.fillStyle = '#FFFFFF'
   ctx.font = `800 28px ${fontBase}`
-  ctx.fillText(`${profile.emergencyContactName}`, W - 422, 148)
+  ctx.fillText(
+    truncateTextByWidth(ctx, `${profile.emergencyContactName}`, 314),
+    W - 422,
+    148,
+  )
   ctx.font = `700 26px ${fontBase}`
-  ctx.fillText(`${profile.emergencyContactPhone}`, W - 422, 182)
+  ctx.fillText(
+    truncateTextByWidth(ctx, `${profile.emergencyContactPhone}`, 314),
+    W - 422,
+    182,
+  )
 
   // Safety Summary Strip
   let y = 240
@@ -262,24 +277,24 @@ export function exportFridgeCardPng(
         // Visual pill icon
         drawPillOnCanvas(ctx, 88, itemY + 14, entry.drug.pillVisual, entry.item.dose)
 
-        // Drug Name
+        // Drug Name (pixel-safe max 314px)
         ctx.fillStyle = '#1C2421'
         ctx.font = `800 25px ${fontBase}`
-        ctx.fillText(entry.drug.name, 140, itemY + 37)
+        ctx.fillText(truncateTextByWidth(ctx, entry.drug.name, 314), 140, itemY + 37)
 
-        // Meal timing tag
+        // Meal timing tag (pixel-safe max 164px)
         const mealLabel = MEAL_TIMING_LABELS[entry.mealTiming]
         ctx.fillStyle = '#1F5B4D'
         ctx.font = `700 20px ${fontBase}`
-        ctx.fillText(mealLabel, 470, itemY + 36)
+        ctx.fillText(truncateTextByWidth(ctx, mealLabel, 164), 470, itemY + 36)
 
-        // Big bold dose text on right
+        // Big bold dose text on right (pixel-safe max 169px)
         const doseText = `每次 ${formatDoseText(entry.item.dose, entry.drug.doseUnit)}`
         ctx.fillStyle = entry.hasSplitDanger ? '#C84B31' : '#143F35'
         ctx.font = `900 28px ${fontBase}`
-        ctx.fillText(doseText, 650, itemY + 38)
+        ctx.fillText(truncateTextByWidth(ctx, doseText, 169), 650, itemY + 38)
 
-        // Appearance + key warning
+        // Appearance + key warning (pixel-safe max 315px)
         ctx.fillStyle = '#52615B'
         ctx.font = `600 18px ${fontBase}`
         const tipShort = entry.drug.doNotSplit
@@ -287,7 +302,7 @@ export function exportFridgeCardPng(
           : entry.drug.foodTaboos[0]
             ? `忌：${entry.drug.foodTaboos[0]}`
             : entry.drug.pillVisual.label
-        ctx.fillText(tipShort.slice(0, 18), 835, itemY + 36)
+        ctx.fillText(truncateTextByWidth(ctx, tipShort, 315), 835, itemY + 36)
 
         itemY += 64
       }
@@ -313,8 +328,7 @@ export function exportFridgeCardPng(
   ctx.font = `700 21px ${fontBase}`
   let lineY = redBoxY + 76
   for (const redLine of audit.topRedLines.slice(0, 3)) {
-    const wrapped = wrapTextLines(ctx, `• ${redLine}`, W - 170)
-    ctx.fillText(wrapped[0] ?? '', 82, lineY)
+    ctx.fillText(truncateTextByWidth(ctx, `• ${redLine}`, 1070), 82, lineY)
     lineY += 34
   }
 
